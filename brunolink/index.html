@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Santiago IT</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00ff41;
+      --green-dim: #00c832;
+      --green-dark: #003b10;
+      --green-mid: #007a20;
+      --bg: #010e03;
+      --card-bg: rgba(0, 20, 5, 0.88);
+      --border: #00ff4155;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--green);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── MATRIX RAIN ── */
+    #matrix-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.28;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px 60px;
+    }
+
+    /* ── HEADER ── */
+    .brand {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      font-weight: 900;
+      color: var(--green);
+      text-shadow:
+        0 0 8px var(--green),
+        0 0 24px var(--green),
+        0 0 48px #00ff4180;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: #fff;
+      text-shadow:
+        0 0 8px #fff,
+        0 0 20px var(--green);
+    }
+
+    .since {
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      color: var(--green-dim);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--green-dim);
+      margin-top: 12px;
+      letter-spacing: 2px;
+    }
+
+    .tagline::before { content: '> '; }
+    .tagline::after  { content: '_'; animation: blink 1s step-end infinite; }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 32px;
+      padding: 28px 28px 22px;
+      position: relative;
+      box-shadow:
+        0 0 0 1px #00ff410a,
+        0 0 30px #00ff4118,
+        inset 0 0 40px #00ff410a;
+    }
+
+    .card::before,
+    .card::after {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      border-color: var(--green);
+      border-style: solid;
+    }
+    .card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .card-header {
+      margin-bottom: 22px;
+    }
+
+    .card-label {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--green-mid);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.25rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ── LINK ITEMS ── */
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .link-item {
+      border-top: 1px solid #00ff4120;
+    }
+
+    .link-item:last-child {
+      border-bottom: 1px solid #00ff4120;
+    }
+
+    .link-item a,
+    .link-item .coming-soon {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 10px;
+      text-decoration: none;
+      transition: background 0.2s, padding-left 0.2s;
+    }
+
+    .link-item a:hover {
+      background: #00ff410d;
+      padding-left: 18px;
+    }
+
+    .link-item .coming-soon {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .tg-icon {
+      flex-shrink: 0;
+      width: 34px; height: 34px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tg-icon svg {
+      width: 20px; height: 20px;
+      fill: #010e03;
+    }
+
+    .coming-soon .tg-icon {
+      background: var(--green-mid);
+    }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-name {
+      font-size: 0.95rem;
+      color: var(--green);
+      font-family: 'Courier New', Courier, monospace;
+      letter-spacing: 1px;
+    }
+
+    .coming-soon .link-name {
+      color: var(--green-mid);
+    }
+
+    .link-sub {
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      color: var(--green-mid);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── RECRUIT CARDS ── */
+    .recruit-section {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--card-bg);
+      box-shadow: 0 0 20px #00ff4112;
+      overflow: hidden;
+    }
+
+    .recruit-header {
+      padding: 12px 20px 10px;
+      border-bottom: 1px solid #00ff4120;
+    }
+
+    .recruit-label {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--green-mid);
+      margin-bottom: 3px;
+    }
+
+    .recruit-title {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green);
+      text-shadow: 0 0 8px var(--green);
+      letter-spacing: 1px;
+    }
+
+    .recruit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 20px;
+      border-bottom: 1px solid #00ff4115;
+    }
+
+    .recruit-item:last-child {
+      border-bottom: none;
+    }
+
+    .recruit-icon {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border: 1px solid #00ff4155;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--green);
+      background: rgba(0,255,65,0.07);
+    }
+
+    .recruit-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .recruit-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+
+    .recruit-desc {
+      font-size: 0.72rem;
+      color: var(--green-dim);
+      letter-spacing: 1px;
+      line-height: 1.5;
+    }
+
+    .recruit-desc strong {
+      color: #fff;
+      text-shadow: 0 0 4px #fff;
+    }
+
+    .card-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--green-mid);
+    }
+
+    /* ── SCAN LINE on card ── */
+    .card {
+      overflow: hidden;
+    }
+
+    .scan-line {
+      pointer-events: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        #00ff4100 5%,
+        #00ff41cc 30%,
+        #00ff41ff 50%,
+        #00ff41cc 70%,
+        #00ff4100 95%,
+        transparent 100%
+      );
+      box-shadow: 0 0 8px 2px #00ff4188, 0 0 24px 4px #00ff4133;
+      z-index: 10;
+      animation: scan-up 3.5s linear infinite;
+    }
+
+    @keyframes scan-up {
+      0%   { top: 100%; }
+      100% { top: -2px; }
+    }
+
+    /* ── SCANLINES overlay ── */
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+
+<div class="page">
+  <div class="brand">
+    <div class="brand-title">Bruno<span>.</span>Santiago</div>
+    <div class="since">IT &nbsp;|&nbsp; DIGITAL PRESENCE</div>
+    <div class="tagline">Актуальные ссылки на мои площадки</div>
+  </div>
+
+  <div class="card">
+    <div class="scan-line"></div>
+    <div class="card-header">
+      <div class="card-label">// SYSTEM.ACCESS.GRANTED</div>
+      <div class="card-title">Connect With Me</div>
+    </div>
+
+    <ul class="link-list">
+
+      <!-- 1. Main account -->
+      <li class="link-item">
+        <a href="https://t.me/bruno_santi" target="_blank" rel="noopener">
+          <div class="tg-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.9l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.461c.537-.194 1.006.131.968.66z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-name">Bruno Santiago</span>
+            <span class="link-sub">Основной аккаунт</span>
+          </div>
+        </a>
+      </li>
+
+      <!-- 3. Bot -->
+      <li class="link-item">
+        <a href="https://t.me/RESERV_BRUNO_BOT" target="_blank" rel="noopener">
+          <div class="tg-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.9l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.461c.537-.194 1.006.131.968.66z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-name">Bruno Bot</span>
+            <span class="link-sub">Бот для связи</span>
+          </div>
+        </a>
+      </li>
+
+      <!-- 4. Channel -->
+      <li class="link-item">
+        <a href="https://t.me/+tPFE2jmwTNIwZmZi" target="_blank" rel="noopener">
+          <div class="tg-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.9l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.461c.537-.194 1.006.131.968.66z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-name">Bruno Santiago | Канал</span>
+            <span class="link-sub">Официальный канал</span>
+          </div>
+        </a>
+      </li>
+
+      <!-- 5. Team -->
+      <li class="link-item">
+        <a href="https://t.me/+a983ZV7P1543Njhi" target="_blank" rel="noopener">
+          <div class="tg-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.9l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.461c.537-.194 1.006.131.968.66z"/>
+            </svg>
+          </div>
+          <div class="link-text">
+            <span class="link-name">Bruno Santiago | Команда</span>
+            <span class="link-sub">Тима, сдача материала сюда</span>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="card-footer">[ SECURE CONNECTION ESTABLISHED ]</div>
+  </div>
+
+  <div class="recruit-section">
+    <div class="recruit-header">
+      <div class="recruit-label">// HIRING.NOW</div>
+      <div class="recruit-title">Ищу воркеров — актуальные вакансии</div>
+    </div>
+
+    <div class="recruit-item">
+      <div class="recruit-icon">&#9654;</div>
+      <div class="recruit-body">
+        <div class="recruit-name">Трафик на панель MAX</div>
+        <div class="recruit-desc">Ищу воркеров лить трафик на панель <strong>MAX</strong></div>
+      </div>
+    </div>
+
+    <div class="recruit-item">
+      <div class="recruit-icon">&#9654;</div>
+      <div class="recruit-body">
+        <div class="recruit-name">Воркеры на AnyDesk</div>
+        <div class="recruit-desc">Нужен телефон · <strong>почасовая оплата</strong></div>
+      </div>
+    </div>
+
+    <div class="recruit-item">
+      <div class="recruit-icon">&#9654;</div>
+      <div class="recruit-body">
+        <div class="recruit-name">Сдача мата офису</div>
+        <div class="recruit-desc">Принимаю <strong>MAX · TG · IMO</strong> и другой материал</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Matrix rain
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const fontSize = 14;
+  let columns = Math.floor(canvas.width / fontSize);
+  let drops = Array.from({ length: columns }, () => Math.random() * -50);
+
+  function draw() {
+    ctx.fillStyle = 'rgba(1,14,3,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff41';
+    ctx.font = fontSize + 'px Courier New, monospace';
+
+    columns = Math.floor(canvas.width / fontSize);
+    if (drops.length < columns) drops.push(...Array.from({ length: columns - drops.length }, () => 0));
+
+    for (let i = 0; i < columns; i++) {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 40);
+</script>
+</body>
+</html>
